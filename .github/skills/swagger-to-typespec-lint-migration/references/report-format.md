@@ -2,6 +2,8 @@
 
 Use this contract for every `migration.md` and `cases.md` pair produced by this skill (implementation, enablement, standalone full-population coverage reports, and selected-subset validation reports). Keep `migration.md` concise and put per-case evidence in `cases.md`. Follow the canonical structure of [resource-required-operations `migration.md`](https://github.com/MaryGao/typespec-azure-paging/blob/d82c655a749f0caae9892fa361b06ea2d523d8da/migration-evidence/resource-required-operations/migration.md) and its linked [`cases.md`](https://github.com/MaryGao/typespec-azure-paging/blob/d82c655a749f0caae9892fa361b06ea2d523d8da/migration-evidence/resource-required-operations/cases.md).
 
+For optional, proposed summary-first authoring aids, see the [report-authoring guide, templates, and shared glossary](report-authoring/GUIDANCE.md). They preserve this heading/table contract; their recall formula and matching method are proposals, not an approved standard or a workflow change.
+
 ## Required `migration.md` section order
 
 Include these **7 sections in this exact order** (no extra top-level sections, no reordered headings), progressing from scope and coverage totals to reconciliation and detailed one-sided case breakdowns:
