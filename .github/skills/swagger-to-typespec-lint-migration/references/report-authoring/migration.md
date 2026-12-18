@@ -2,6 +2,8 @@
 
 ## Scope
 
+*If any terminology in this report is unfamiliar, refer to the [shared glossary](GUIDANCE.md#terminology) for definitions.*
+
 - **Swagger rules:** [{{ORIGINAL_RULE_NAMES_AND_CODES}}]({{PINNED_SWAGGER_SOURCE_URL}}).
 - **TypeSpec rule:** [{{TYPESPEC_RULE}}]({{PINNED_TYPESPEC_SOURCE_URL}}).
 - **Implementation:** [{{IMPLEMENTATION_OWNER_REPO_NUMBER}}]({{IMPLEMENTATION_PR_URL}})
@@ -21,8 +23,8 @@ not the valid Coverage totals.
 | Comparison | Swagger | TypeSpec | Explanation |
 | --- | ---: | ---: | --- |
 | Grouped cases (all observations) | {{ALL_SWAGGER_GROUPS}} | {{ALL_TYPESPEC_GROUPS}} | {{SUBSTANTIVE_PER_LINTER_GROUPING_AND_MULTIPLICITY_EXPLANATION_WITHOUT_RAW_TOTALS}}. |
-| [Shared case keys](cases.md#shared-cases) (observed) | {{SHARED_KEYS}} | {{SHARED_KEYS}} | {{EXACT_SHARED_KEY_MEANING_AND_SUPPORTED_SOURCE_ANALYSIS}}. |
-| [Swagger-only cases](cases.md#swagger-only-false-positives) (observed) | {{SWAGGER_ONLY_GROUPS}} | 0 | {{LINKED_CATEGORY_SUBTOTALS_MECHANISMS_TRACKING_AND_LIMITS}}. |
+| [Shared case keys]({{CASE_EVIDENCE_FILE}}#shared-cases) (observed) | {{SHARED_KEYS}} | {{SHARED_KEYS}} | {{EXACT_SHARED_KEY_MEANING_AND_SUPPORTED_SOURCE_ANALYSIS}}. |
+| [Swagger-only cases]({{CASE_EVIDENCE_FILE}}#swagger-only-false-positives) (observed) | {{SWAGGER_ONLY_GROUPS}} | 0 | {{LINKED_CATEGORY_SUBTOTALS_MECHANISMS_TRACKING_AND_LIMITS}}. |
 | TypeSpec-only cases (observed) | 0 | {{TYPESPEC_ONLY_GROUPS}} | {{LINKED_CATEGORY_SUBTOTALS_MECHANISMS_TRACKING_AND_LIMITS}}. |
 | Total grouped cases (all observations) | {{ALL_SWAGGER_GROUPS}} | {{ALL_TYPESPEC_GROUPS}} | {{SHARED_PLUS_SWAGGER_ONLY_EQUATION}}; {{SHARED_PLUS_TYPESPEC_ONLY_EQUATION}}. |
 | Total valid grouped findings | {{SWAGGER_VALID_TOTAL_OR_NA}} | {{TYPESPEC_VALID_TOTAL_OR_NA}} | {{VALID_RECONCILIATION_OR_PRECISE_MISSING_EVIDENCE}}. |
@@ -39,18 +41,18 @@ Grouping by {{GROUPING_KEY}} produces **{{SWAGGER_ONLY_GROUPS}} Swagger-only** a
 
 | Disposition | Swagger-only | TypeSpec-only |
 | --- | ---: | ---: |
-| **Swagger false positive** | **[{{SWAGGER_FP}}](cases.md#swagger-only-false-positives)** | 0 |
-| &nbsp;&nbsp;↳ {{SWAGGER_FP_MECHANISM_EXAMPLES_REPEAT_PER_CAUSE}} | [{{SWAGGER_FP_SUBTOTAL}}](cases.md#swagger-only-false-positives) | 0 |
-| **TypeSpec rule / resolver issue** | **[{{SWAGGER_RULE_ISSUES}}](cases.md#swagger-only-rule-issues)** | **[{{TYPESPEC_RULE_ISSUES}}](cases.md#typespec-only-rule-issues)** |
-| &nbsp;&nbsp;↳ {{RULE_ISSUE_MECHANISM_AND_NEXT_ACTION}} ([{{RULE_ISSUE_OWNER_REPO_NUMBER}}]({{RULE_ISSUE_URL}})) | [{{SWAGGER_RULE_ISSUE_SUBTOTAL}}](cases.md#swagger-only-rule-issues) | [{{TYPESPEC_RULE_ISSUE_SUBTOTAL}}](cases.md#typespec-only-rule-issues) |
-| **TypeSpec platform / policy gap** | **[{{SWAGGER_PLATFORM}}](cases.md#swagger-only-platform-policy-gaps)** | **[{{TYPESPEC_PLATFORM}}](cases.md#typespec-only-platform-policy-gaps)** |
-| &nbsp;&nbsp;↳ {{PLATFORM_POLICY_MECHANISM_AND_NEXT_ACTION}} ([{{PLATFORM_ISSUE_OWNER_REPO_NUMBER}}]({{PLATFORM_ISSUE_URL}})) | [{{SWAGGER_PLATFORM_SUBTOTAL}}](cases.md#swagger-only-platform-policy-gaps) | [{{TYPESPEC_PLATFORM_SUBTOTAL}}](cases.md#typespec-only-platform-policy-gaps) |
-| **TypeSpec spec authoring** | **[{{SWAGGER_AUTHORING}}](cases.md#swagger-only-spec-authoring)** | **[{{TYPESPEC_AUTHORING}}](cases.md#typespec-only-spec-authoring)** |
-| &nbsp;&nbsp;↳ {{AUTHORING_MECHANISM_EXAMPLES_AND_NEXT_ACTION}} ([{{AUTHORING_ISSUE_OWNER_REPO_NUMBER}}]({{AUTHORING_ISSUE_URL}})) | [{{SWAGGER_AUTHORING_SUBTOTAL}}](cases.md#swagger-only-spec-authoring) | [{{TYPESPEC_AUTHORING_SUBTOTAL}}](cases.md#typespec-only-spec-authoring) |
-| **Valid finding or intentional difference** | **[{{SWAGGER_VALID_OR_INTENTIONAL}}](cases.md#swagger-only-valid-findings)** | **[{{TYPESPEC_VALID_OR_INTENTIONAL}}](cases.md#typespec-only-valid-findings)** |
-| &nbsp;&nbsp;↳ {{VALID_OR_INTENTIONAL_SUBCATEGORY_EXAMPLES_AND_DISTINCTION}} | [{{SWAGGER_VALID_OR_INTENTIONAL_SUBTOTAL}}](cases.md#swagger-only-valid-findings) | [{{TYPESPEC_VALID_OR_INTENTIONAL_SUBTOTAL}}](cases.md#typespec-only-valid-findings) |
-| **Needs investigation** | **[{{SWAGGER_UNCLASSIFIED}}](cases.md#swagger-only-needs-investigation)** | **[{{TYPESPEC_UNCLASSIFIED}}](cases.md#typespec-only-needs-investigation)** |
-| &nbsp;&nbsp;↳ {{UNCLASSIFIED_MECHANISM_AND_NEXT_ACTION}} | [{{SWAGGER_UNCLASSIFIED_SUBTOTAL}}](cases.md#swagger-only-needs-investigation) | [{{TYPESPEC_UNCLASSIFIED_SUBTOTAL}}](cases.md#typespec-only-needs-investigation) |
+| **Swagger false positive** | **[{{SWAGGER_FP}}]({{CASE_EVIDENCE_FILE}}#swagger-only-false-positives)** | 0 |
+| &nbsp;&nbsp;↳ {{SWAGGER_FP_MECHANISM_EXAMPLES_REPEAT_PER_CAUSE}} | [{{SWAGGER_FP_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#swagger-only-false-positives) | 0 |
+| **TypeSpec rule / resolver issue** | **[{{SWAGGER_RULE_ISSUES}}]({{CASE_EVIDENCE_FILE}}#swagger-only-rule-issues)** | **[{{TYPESPEC_RULE_ISSUES}}]({{CASE_EVIDENCE_FILE}}#typespec-only-rule-issues)** |
+| &nbsp;&nbsp;↳ {{RULE_ISSUE_MECHANISM_AND_NEXT_ACTION}} ([{{RULE_ISSUE_OWNER_REPO_NUMBER}}]({{RULE_ISSUE_URL}})) | [{{SWAGGER_RULE_ISSUE_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#swagger-only-rule-issues) | [{{TYPESPEC_RULE_ISSUE_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#typespec-only-rule-issues) |
+| **TypeSpec platform / policy gap** | **[{{SWAGGER_PLATFORM}}]({{CASE_EVIDENCE_FILE}}#swagger-only-platform-policy-gaps)** | **[{{TYPESPEC_PLATFORM}}]({{CASE_EVIDENCE_FILE}}#typespec-only-platform-policy-gaps)** |
+| &nbsp;&nbsp;↳ {{PLATFORM_POLICY_MECHANISM_AND_NEXT_ACTION}} ([{{PLATFORM_ISSUE_OWNER_REPO_NUMBER}}]({{PLATFORM_ISSUE_URL}})) | [{{SWAGGER_PLATFORM_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#swagger-only-platform-policy-gaps) | [{{TYPESPEC_PLATFORM_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#typespec-only-platform-policy-gaps) |
+| **TypeSpec spec authoring** | **[{{SWAGGER_AUTHORING}}]({{CASE_EVIDENCE_FILE}}#swagger-only-spec-authoring)** | **[{{TYPESPEC_AUTHORING}}]({{CASE_EVIDENCE_FILE}}#typespec-only-spec-authoring)** |
+| &nbsp;&nbsp;↳ {{AUTHORING_MECHANISM_EXAMPLES_AND_NEXT_ACTION}} ([{{AUTHORING_ISSUE_OWNER_REPO_NUMBER}}]({{AUTHORING_ISSUE_URL}})) | [{{SWAGGER_AUTHORING_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#swagger-only-spec-authoring) | [{{TYPESPEC_AUTHORING_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#typespec-only-spec-authoring) |
+| **Valid finding or intentional difference** | **[{{SWAGGER_VALID_OR_INTENTIONAL}}]({{CASE_EVIDENCE_FILE}}#swagger-only-valid-findings)** | **[{{TYPESPEC_VALID_OR_INTENTIONAL}}]({{CASE_EVIDENCE_FILE}}#typespec-only-valid-findings)** |
+| &nbsp;&nbsp;↳ {{VALID_OR_INTENTIONAL_SUBCATEGORY_EXAMPLES_AND_DISTINCTION}} | [{{SWAGGER_VALID_OR_INTENTIONAL_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#swagger-only-valid-findings) | [{{TYPESPEC_VALID_OR_INTENTIONAL_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#typespec-only-valid-findings) |
+| **Needs investigation** | **[{{SWAGGER_UNCLASSIFIED}}]({{CASE_EVIDENCE_FILE}}#swagger-only-needs-investigation)** | **[{{TYPESPEC_UNCLASSIFIED}}]({{CASE_EVIDENCE_FILE}}#typespec-only-needs-investigation)** |
+| &nbsp;&nbsp;↳ {{UNCLASSIFIED_MECHANISM_AND_NEXT_ACTION}} | [{{SWAGGER_UNCLASSIFIED_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#swagger-only-needs-investigation) | [{{TYPESPEC_UNCLASSIFIED_SUBTOTAL}}]({{CASE_EVIDENCE_FILE}}#typespec-only-needs-investigation) |
 | **Total (unique observed cases)** | **{{SWAGGER_ONLY_GROUPS}}** | **{{TYPESPEC_ONLY_GROUPS}}** |
 
 *Comparison limit (overlapping, not additional cases):*
@@ -69,4 +71,4 @@ Grouping by {{GROUPING_KEY}} produces **{{SWAGGER_ONLY_GROUPS}} Swagger-only** a
 - **Difference:** Swagger minus TypeSpec, using the same complete valid grouped totals as Coverage; {{SIGNED_EQUATION_OR_REASON_NA_NOT_A_DIFFERENCE_OF_PARTIAL_SUBTOTALS}}.
 - **Population scope:** {{SHARED_PINNED_POPULATION_LINK_OR_CONCISE_SELECTION_AND_UNASSESSED_BOUNDARIES}}.
 - **Revisions and run policy:** Candidate [{{CANDIDATE_COMMIT}}]({{CANDIDATE_COMMIT_URL}}); specs [{{SPEC_COMMIT}}]({{SPEC_COMMIT_URL}}); {{MATERIAL_VERSION_SUPPRESSION_AND_RELEASE_ENABLEMENT_LIMITS}}.
-- **Evidence:** [Detailed cases](cases.md); {{PINNED_ORIGINAL_REPORT_AND_RECORDED_EVIDENCE_LINKS_AND_LIMITS}}. Definitions: [shared glossary](glossary.md).
+- **Evidence:** [Detailed cases]({{CASE_EVIDENCE_FILE}}); {{PINNED_ORIGINAL_REPORT_AND_RECORDED_EVIDENCE_LINKS_AND_LIMITS}}.

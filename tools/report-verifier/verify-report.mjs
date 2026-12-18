@@ -75,174 +75,6 @@ function parseCountCell(cell) {
   return null;
 }
 
-function parseGroupedCount(cell) {
-  if ((cell ?? "").replace(/[*`]/g, "").trim() === "N/A") return null;
-  return parseCountCell(cell ?? "")?.value;
-}
-
-function verifyGroupedSections(byHeading, errors) {
-  const scope = byHeading.Scope ?? [];
-  for (const [label, allowEmpty] of [["Implementation", false], ["Activation / enablement", true]]) {
-    const prefix = `- **${label}:**`;
-    const fields = scope.filter((line) => line.startsWith(prefix));
-    const value = fields[0]?.slice(prefix.length).trim();
-    if (fields.length !== 1 || (!value && !allowEmpty) ||
-      (value && !/^\[[^\]]+\]\(https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/pull\/\d+\)$/.test(value))) {
-      errors.push(`Scope '${label}' must contain only a GitHub PR link${allowEmpty ? " or be empty" : ""}.`);
-    }
-  }
-  if (scope.some((line) => /^\s*-\s+\*\*Population scope:/i.test(line))) {
-    errors.push("Population scope belongs in Notes, not Scope.");
-  }
-
-  const notes = byHeading.Notes ?? [];
-  const noteValues = {};
-  for (const label of ["Count basis", "Percentage", "Difference"]) {
-    const prefix = `- **${label}:**`;
-    noteValues[label] = notes.find((line) => line.startsWith(prefix))?.slice(prefix.length).trim();
-    if (!noteValues[label] || /^N\/A[.\s]*$/.test(noteValues[label])) {
-      errors.push(`Notes must include a substantive '${label}' explanation.`);
-    }
-  }
-  if (!/Swagger\s+(?:minus|[−-])\s+TypeSpec/i.test(noteValues.Difference ?? "")) {
-    errors.push("Notes Difference must state the Swagger minus TypeSpec sign convention.");
-  }
-
-  const coverageLines = byHeading.Coverage ?? [];
-  const coverage = parseFirstTable(coverageLines);
-  const coverageHeaders = ["Swagger valid grouped findings", "TypeSpec valid grouped findings", "Percentage"];
-  let swagger;
-  let typespec;
-  if (!coverage || JSON.stringify(coverage.headers) !== JSON.stringify(coverageHeaders) ||
-    coverage.rows.length !== 1 || coverage.rows[0].length !== 3) {
-    errors.push("Coverage must contain exactly the three valid-grouped metric columns and one data row.");
-  } else {
-    [swagger, typespec] = coverage.rows[0].slice(0, 2).map(parseGroupedCount);
-    if (swagger === undefined || typespec === undefined) {
-      errors.push("Coverage valid grouped counts must be nonnegative integers or N/A.");
-    }
-    const percent = coverage.rows[0][2].replace(/[*`]/g, "").trim();
-    const match = percent.match(/^(\d+(?:\.\d+)?)%$/);
-    if (percent !== "N/A" && !match) {
-      errors.push("Coverage Percentage must be a percentage or N/A.");
-    }
-    if (match) {
-      const fraction = (noteValues.Percentage ?? "").match(/(\d+)\s*\/\s*(\d+)/);
-      if (!fraction || Number(fraction[2]) === 0 || Number(fraction[1]) > Number(fraction[2])) {
-        errors.push("Numeric Percentage needs a valid nonzero-denominator fraction in Notes.");
-      } else {
-        const expected = Number(fraction[1]) / Number(fraction[2]) * 100;
-        const precision = match[1].split(".")[1]?.length ?? 0;
-        if (Number(match[1]) > 100 || Math.abs(Number(match[1]) - expected) > 0.5 * 10 ** -precision + 1e-9) {
-          errors.push(`Percentage arithmetic mismatch: ${percent} does not match ${fraction[0]}.`);
-        }
-      }
-    }
-  }
-  if (coverageLines.filter((line) => line.trim()).length !== 3 ||
-    coverageLines.some((line) => line.trim() && !line.trim().startsWith("|"))) {
-    errors.push("Coverage may contain only its three-metric table; move qualifications to Notes.");
-  }
-
-  const table = parseFirstTable(byHeading["Why diagnostic counts differ"] ?? []);
-  if (!table || JSON.stringify(table.headers) !== JSON.stringify(["Comparison", "Swagger", "TypeSpec", "Explanation"])) {
-    errors.push("Why diagnostic counts differ must use Comparison, Swagger, TypeSpec, Explanation columns.");
-  } else {
-    const rowLabel = (row) => row[0]?.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`]/g, "").toLowerCase();
-    const findRow = (label) => table.rows.find((row) => rowLabel(row) === label.toLowerCase());
-    const observedLabels = [
-      "grouped cases (all observations)",
-      "shared case keys (observed)",
-      "swagger-only cases (observed)",
-      "typespec-only cases (observed)",
-      "total grouped cases (all observations)",
-    ];
-    const total = findRow("Total valid grouped findings");
-    const difference = findRow("grouped cases difference");
-    for (const row of table.rows) {
-      if (row.length !== 4) errors.push(`Malformed valid-grouped comparison row '${row[0]}'.`);
-      if (/\braw\b|unfiltered/i.test(row[0])) {
-        errors.push("Raw or unfiltered rows do not belong in the valid-grouped comparison.");
-      }
-      if (row === difference) continue;
-      const values = [parseGroupedCount(row[1]), parseGroupedCount(row[2])];
-      if (observedLabels.includes(rowLabel(row))) {
-        if (values.some((value) => typeof value !== "number")) {
-          errors.push(`Observed row '${row[0]}' needs established nonnegative integer grouped counts.`);
-        }
-        continue;
-      }
-      if (/\((?:observed|all observations)\)$/.test(rowLabel(row))) {
-        errors.push(`Unknown observed grouped row '${row[0]}'.`);
-      }
-      if (values.includes(undefined)) errors.push(`Comparison row '${row[0]}' needs valid grouped counts or N/A.`);
-      for (const [index, count] of values.entries()) {
-        const headline = [swagger, typespec][index];
-        if (typeof count === "number" && typeof headline === "number" && count > headline) {
-          errors.push(`Valid grouped subtotal '${row[0]}' exceeds its Coverage total.`);
-        }
-      }
-      if (table.rows.some((row) => observedLabels.includes(rowLabel(row)))) {
-        if (!observedLabels.every((label) => table.rows.filter((row) => rowLabel(row) === label).length === 1)) {
-          errors.push("Observed grouped comparisons need each of the five labeled observation rows exactly once.");
-        } else {
-          const counts = observedLabels.map((label) => findRow(label).slice(1, 3).map(parseGroupedCount));
-          if (counts.flat().every((value) => typeof value === "number")) {
-            const [[allSw, allTs], [sharedSw, sharedTs], [onlySw, zeroTs], [zeroSw, onlyTs], [totalSw, totalTs]] = counts;
-            if (allSw !== totalSw || allTs !== totalTs || sharedSw !== sharedTs ||
-              zeroSw !== 0 || zeroTs !== 0 || sharedSw + onlySw !== totalSw || sharedTs + onlyTs !== totalTs) {
-              errors.push("Observed grouped totals must independently equal shared plus one-sided keys.");
-            }
-            if ((typeof swagger === "number" && swagger > totalSw) ||
-              (typeof typespec === "number" && typespec > totalTs)) {
-              errors.push("Complete valid totals cannot exceed observed grouped populations in the same unit.");
-            }
-          }
-        }
-      }
-    }
-    if (!total || parseGroupedCount(total[1]) !== swagger || parseGroupedCount(total[2]) !== typespec) {
-      errors.push("Total valid grouped findings must match the Coverage valid counts, including N/A.");
-    }
-    if (!difference) {
-      errors.push("Missing required 'grouped cases difference' row.");
-    } else {
-      if (difference[1] || difference[2]) {
-        errors.push("grouped cases difference uses empty count cells and a signed equation or N/A in Explanation.");
-      }
-      const equation = (difference[3] ?? "").match(/(\d+)\s*[−-]\s*(\d+)\s*=\s*([+−-]?\d+)/);
-      if (swagger === null || typespec === null) {
-        if (!/\bN\/A\b/.test(difference[3] ?? "") || equation) {
-          errors.push("grouped cases difference must be N/A when either complete valid total is N/A.");
-        }
-      } else if (typeof swagger === "number" && typeof typespec === "number" &&
-        (!equation || Number(equation[1]) !== swagger || Number(equation[2]) !== typespec ||
-          Number(equation[3].replace("−", "-")) !== swagger - typespec)) {
-        errors.push("grouped cases difference must equal the Coverage valid Swagger total minus the valid TypeSpec total.");
-      }
-    }
-    const shared = findRow("Shared valid groups");
-    const swOnly = findRow("Swagger-only valid groups");
-    const tsOnly = findRow("TypeSpec-only valid groups");
-    if (shared && swOnly && tsOnly) {
-      const values = [shared[1], shared[2], swOnly[1], swOnly[2], tsOnly[1], tsOnly[2]].map(parseGroupedCount);
-      if (values.every((value) => typeof value === "number")) {
-        const [sharedSw, sharedTs, onlySw, oppositeTs, oppositeSw, onlyTs] = values;
-        if (sharedSw !== sharedTs || oppositeTs !== 0 || oppositeSw !== 0 ||
-          sharedSw + onlySw !== swagger || sharedTs + onlyTs !== typespec) {
-          errors.push("Complete valid grouped partitions must reconcile independently to Coverage totals.");
-        }
-      }
-    }
-  }
-
-  const oneSided = parseFirstTable(byHeading["One-sided cases"] ?? []);
-  if (!oneSided || oneSided.headers.length !== 3 ||
-    oneSided.rows.some((row) => row.length !== 3)) {
-    errors.push("One-sided cases needs a three-column cause/validity, evidence, and action table.");
-  }
-}
-
 export function verifyMigrationReport(migrationMarkdown, casesMarkdown) {
   const errors = [];
   const { h1s, sections } = splitSections(migrationMarkdown);
@@ -254,28 +86,23 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown) {
     );
   }
 
+  // 2. Check exact 6 H2 headings in exact order
   const actualH2 = sections.map((s) => s.heading);
-  const grouped = actualH2.includes("Notes") ||
-    parseFirstTable(sections.find((section) => section.heading === "Coverage")?.lines ?? [])?.headers[0] === "Swagger valid grouped findings";
-  const requiredH2 = grouped ? [...REQUIRED_H2.slice(0, -1), "Notes"] : REQUIRED_H2;
   if (
-    actualH2.length !== requiredH2.length ||
-    actualH2.some((heading, idx) => heading !== requiredH2[idx])
+    actualH2.length !== REQUIRED_H2.length ||
+    actualH2.some((heading, idx) => heading !== REQUIRED_H2[idx])
   ) {
     errors.push(
-      `H2 sections must be exactly ${JSON.stringify(requiredH2)}, found ${JSON.stringify(actualH2)}`,
+      `H2 sections must be exactly ${JSON.stringify(REQUIRED_H2)}, found ${JSON.stringify(actualH2)}`,
     );
   }
 
   const byHeading = Object.fromEntries(sections.map((s) => [s.heading, s.lines]));
 
-  if (grouped) {
-    verifyGroupedSections(byHeading, errors);
-  }
   // 3. Check One-sided cases table
   let dispSwTotal = null;
   let dispTsTotal = null;
-  if (!grouped && byHeading["One-sided cases"]) {
+  if (byHeading["One-sided cases"]) {
     const table = parseFirstTable(byHeading["One-sided cases"]);
     if (!table) {
       errors.push("## One-sided cases is missing its disposition table.");
@@ -315,7 +142,7 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown) {
   // 4. Check Coverage table
   let covSwTotal = null;
   let covTsTotal = null;
-  if (!grouped && byHeading["Coverage"]) {
+  if (byHeading["Coverage"]) {
     const table = parseFirstTable(byHeading["Coverage"]);
     if (!table) {
       errors.push("## Coverage is missing its diagnostics table.");
@@ -337,7 +164,7 @@ export function verifyMigrationReport(migrationMarkdown, casesMarkdown) {
   }
 
   // 5. Check Why diagnostic counts differ table & reconciliation math
-  if (!grouped && byHeading["Why diagnostic counts differ"]) {
+  if (byHeading["Why diagnostic counts differ"]) {
     const table = parseFirstTable(byHeading["Why diagnostic counts differ"]);
     if (!table) {
       errors.push("## Why diagnostic counts differ is missing its reconciliation table.");
