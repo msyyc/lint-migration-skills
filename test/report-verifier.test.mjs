@@ -189,3 +189,35 @@ test("valid-grouped validation rejects extra Coverage content, Scope prose, miss
     assert.equal(result.ok, false, markdown);
   }
 });
+
+const observedMigration = groupedMigration.replace(
+  /\| Shared valid groups \|[\s\S]+?(?=\| Total valid grouped findings \|)/,
+  `| Grouped cases (all observations) | 6 | 8 | Per-linter diagnostic multiplicity normalized to the same case key. |
+| [Shared case keys](cases.md#shared-cases) (observed) | 4 | 4 | Shared observations include one invalid key, not four verified valid matches. |
+| [Swagger-only cases](cases.md#swagger-only-false-positives) (observed) | 2 | 0 | Detailed causes and evidence remain visible here. |
+| TypeSpec-only cases (observed) | 0 | 4 | Detailed additional-coverage analysis remains visible here. |
+| Total grouped cases (all observations) | 6 | 8 | 4 + 2 = 6; 4 + 4 = 8. |
+`,
+);
+
+test("detailed observed-group analysis can exceed valid totals without entering valid arithmetic", () => {
+  const result = verifyMigrationReport(observedMigration, validCases);
+  assert.equal(result.ok, true, result.errors.join("\n"));
+});
+
+test("observed-group comparisons require complete labeled partitions and independent arithmetic", () => {
+  for (const markdown of [
+    observedMigration.replace("| Grouped cases (all observations) | 6 | 8 |", "| Grouped cases (all observations) | 7 | 8 |"),
+    observedMigration.replace("(observed) | 4 | 4 |", "(observed) | 3 | 4 |"),
+    observedMigration.replace("| TypeSpec-only cases (observed) | 0 | 4 |", "| TypeSpec-only cases (observed) | 1 | 4 |"),
+    observedMigration.replace("| Total grouped cases (all observations) | 6 | 8 |", "| Total grouped cases (all observations) | 5 | 8 |"),
+    observedMigration.replace("| TypeSpec-only cases (observed) | 0 | 4 | Detailed additional-coverage analysis remains visible here. |\n", ""),
+    observedMigration.replace("| 5 | 7 | 60% |", "| 7 | 7 | 60% |")
+      .replace("| Total valid grouped findings | 5 | 7 |", "| Total valid grouped findings | 7 | 7 |")
+      .replace("5 − 7 = -2", "7 − 7 = 0"),
+  ]) {
+    const result = verifyMigrationReport(markdown, validCases);
+    assert.equal(result.ok, false, markdown);
+    assert(result.errors.some((error) => /observed/i.test(error)), result.errors.join("\n"));
+  }
+});

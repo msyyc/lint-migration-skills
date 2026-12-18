@@ -12,13 +12,22 @@ documents. Keep detailed evidence intact when revising an existing report; the
 [resource-missing-list example](../../../../../migration-evidence/tasks/resource-missing-list-6356/migration.md)
 shows both substantiated subtotals and unresolved complete totals.
 
+**Compact Scope and Coverage do not mean abbreviated analysis.** Pin the exact
+source report requested by the user. Preserve its useful analytical prose,
+examples, explanations, cause categories/subcategories, tracking links, and
+overlapping comparison/version limits. Change counting units and necessary
+factual qualifications without replacing rich analysis with generic rows or an
+N/A-only ledger. `cases.md` supports the analysis; readers should not have to open
+it for every useful explanation.
+
 ## Write the report in this order
 
 1. Establish the applicable requirement, original Swagger rules, TypeSpec rule,
    pinned inputs, grouping key, version policy, and retained suppressions.
 2. Audit validity separately for each linter. Use a bounded source check where
    needed; do not assume every shared key, authoring issue, platform limitation,
-   or intentional difference is a valid finding.
+   or intentional difference is a valid finding. An editorial refinement reuses
+   established assessments; do not reopen or expand the investigation unless asked.
 3. Count distinct valid groups, excluding groups supported only by false-positive
    or unresolved observations. A group containing several diagnostics counts
    once if at least one actual violation is confirmed. Document this case-key
@@ -46,17 +55,26 @@ corpus runs, implementation changes, issue creation, or enablement.
 - **Coverage:** One three-column table, one data row: Swagger valid grouped
   findings, TypeSpec valid grouped findings, Percentage. Nothing else: no prose,
   execution counters, formulas, commits, population, or extra headline metrics.
-- **Why diagnostic counts differ:** Compare valid grouped populations only. Put
-  shared valid evidence and functional gaps first. Include a total valid grouped
-  findings row and a `grouped cases difference` row. Do not include raw counts,
-  raw difference, or unfiltered case totals.
+- **Why diagnostic counts differ:** Preserve a detailed comparison table with
+  substantive explanations and evidence links. Convert occurrence comparisons
+  to one consistent grouped-case unit. Useful all-key observations may remain
+  with explicit `(observed)` / `(all observations)` labels and independent
+  reconciliation; they are not valid headline totals. Retain the shared-key
+  matching caveat. Include separate total valid grouped findings and
+  `grouped cases difference` rows; keep precise validity/matching qualifications
+  in Notes. Raw counts/difference belong only in Notes or linked evidence.
 - **Difference:** Use the same complete valid totals as Coverage, with sign
   convention Swagger minus TypeSpec stated in Notes. If either total is `N/A`,
   the difference is `N/A`; subtracting two known subtotals does not establish a
   difference between complete populations.
-- **One-sided cases:** Briefly separate validity from cause, link detailed cases
-  and tracking issues, and state actions. Cause categories are not valid totals.
-  Distinguish both linters' false positives from legitimate added coverage.
+- **One-sided cases:** Preserve the original detailed disposition table, including
+  primary causes, indented plain-English mechanisms/subcategories, counts linked
+  to exact case sections, and tracking links beside the mechanisms. Keep useful
+  explanatory examples and overlapping comparison/version limits in this section.
+  Label historical category counts as observed keys, not confirmed valid totals.
+  Keep validity separate from cause and distinguish both linters' false positives
+  from legitimate added coverage. Use plain `0` for zero counts; remove zero-only
+  mechanism rows, not useful primary categories.
 - **Function-level coverage:** Retain source behavior and exceptions for every
   original Swagger rule in many-to-one migrations; do not sum overlapping members.
 - **Notes:** Put population scope, candidate/spec revisions, selection boundaries,
@@ -90,6 +108,10 @@ Withhold a percentage when its validity/matching basis is incomplete.
   placement, valid-grouped reconciliation, sign, and percentage provenance.
 - Check independent validity, false-positive exclusions, overlapping version tags,
   and many-to-one deduplication. Retain uncertainty without counting it as valid.
+- Compare both analytical sections against the pinned source: preserve substantive
+  explanations, all original cause categories/subcategories, tracking links and
+  comparison caveats, not merely their headings. Reconcile observed grouped keys
+  separately from complete valid populations.
 - Validate relative links/fragments, Markdown tables, unresolved tokens in filled
   documents, and `git diff --check`. Run targeted existing tests if the verifier
   changes; do not weaken historical checks or add unrelated builds.

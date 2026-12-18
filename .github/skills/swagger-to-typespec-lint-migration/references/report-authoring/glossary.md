@@ -11,6 +11,7 @@ or approve a universal formula.
 | Population | Inputs under a documented pinned selection/version policy, with material exclusions and unassessed boundaries in Notes or linked evidence. |
 | Raw diagnostic | One emitted occurrence before the declared normalization; preserve suppression and secondary-root attribution policy in evidence, not headline counts. |
 | Group / case key | A declared grouping unit, such as service/model. One key can contain several diagnostics or violations. |
+| Observed grouped cases | All distinct emitted case keys before validity filtering. These can support detailed comparison/disposition tables when clearly labeled, but are not confirmed valid totals or a coverage denominator. |
 | Valid grouped finding | A distinct declared key with at least one evidence-backed violation of the applicable requirement. Exclude keys supported only by false positives or unresolved validity. A case-key count is not automatically an individual-defect count. |
 | Known valid subtotal | Confirmed valid groups within incompletely adjudicated evidence. A useful lower bound, not a complete total or a basis for a complete-population difference. |
 | Shared group | Observed on both sides under the key; does not itself establish either side's validity or equivalent violations. |

@@ -148,7 +148,15 @@ function verifyGroupedSections(byHeading, errors) {
   if (!table || JSON.stringify(table.headers) !== JSON.stringify(["Comparison", "Swagger", "TypeSpec", "Explanation"])) {
     errors.push("Why diagnostic counts differ must use Comparison, Swagger, TypeSpec, Explanation columns.");
   } else {
-    const findRow = (label) => table.rows.find((row) => row[0]?.replace(/[*`]/g, "").toLowerCase() === label.toLowerCase());
+    const rowLabel = (row) => row[0]?.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`]/g, "").toLowerCase();
+    const findRow = (label) => table.rows.find((row) => rowLabel(row) === label.toLowerCase());
+    const observedLabels = [
+      "grouped cases (all observations)",
+      "shared case keys (observed)",
+      "swagger-only cases (observed)",
+      "typespec-only cases (observed)",
+      "total grouped cases (all observations)",
+    ];
     const total = findRow("Total valid grouped findings");
     const difference = findRow("grouped cases difference");
     for (const row of table.rows) {
@@ -158,11 +166,38 @@ function verifyGroupedSections(byHeading, errors) {
       }
       if (row === difference) continue;
       const values = [parseGroupedCount(row[1]), parseGroupedCount(row[2])];
+      if (observedLabels.includes(rowLabel(row))) {
+        if (values.some((value) => typeof value !== "number")) {
+          errors.push(`Observed row '${row[0]}' needs established nonnegative integer grouped counts.`);
+        }
+        continue;
+      }
+      if (/\((?:observed|all observations)\)$/.test(rowLabel(row))) {
+        errors.push(`Unknown observed grouped row '${row[0]}'.`);
+      }
       if (values.includes(undefined)) errors.push(`Comparison row '${row[0]}' needs valid grouped counts or N/A.`);
       for (const [index, count] of values.entries()) {
         const headline = [swagger, typespec][index];
         if (typeof count === "number" && typeof headline === "number" && count > headline) {
           errors.push(`Valid grouped subtotal '${row[0]}' exceeds its Coverage total.`);
+        }
+      }
+      if (table.rows.some((row) => observedLabels.includes(rowLabel(row)))) {
+        if (!observedLabels.every((label) => table.rows.filter((row) => rowLabel(row) === label).length === 1)) {
+          errors.push("Observed grouped comparisons need each of the five labeled observation rows exactly once.");
+        } else {
+          const counts = observedLabels.map((label) => findRow(label).slice(1, 3).map(parseGroupedCount));
+          if (counts.flat().every((value) => typeof value === "number")) {
+            const [[allSw, allTs], [sharedSw, sharedTs], [onlySw, zeroTs], [zeroSw, onlyTs], [totalSw, totalTs]] = counts;
+            if (allSw !== totalSw || allTs !== totalTs || sharedSw !== sharedTs ||
+              zeroSw !== 0 || zeroTs !== 0 || sharedSw + onlySw !== totalSw || sharedTs + onlyTs !== totalTs) {
+              errors.push("Observed grouped totals must independently equal shared plus one-sided keys.");
+            }
+            if ((typeof swagger === "number" && swagger > totalSw) ||
+              (typeof typespec === "number" && typespec > totalTs)) {
+              errors.push("Complete valid totals cannot exceed observed grouped populations in the same unit.");
+            }
+          }
         }
       }
     }
