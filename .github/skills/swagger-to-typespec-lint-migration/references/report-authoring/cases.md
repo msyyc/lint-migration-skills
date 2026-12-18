@@ -16,6 +16,17 @@ sources where counterparts exist; otherwise state the searched scope and absence
 evidence. Record validity independently of primary cause. Repeat case rows and
 cause subheadings as needed; retain explicit zero-case sections when linked.
 
+## Grouped validity ledger
+
+Use one row per distinct declared key. A valid group has at least one confirmed
+actual violation; a shared key alone does not establish either side's validity.
+Keep this ledger separate from the cause sections below. Existing evidence can
+remain unchanged when a summary revision links its bounded validity assessment.
+
+| Group key | Swagger validity | TypeSpec validity | Counted valid on each side | Actual path/version and pinned witnesses | Matching / exclusions |
+| --- | --- | --- | --- | --- | --- |
+| {{GROUP_KEY}} | {{VALID_FALSE_POSITIVE_UNRESOLVED_OR_ABSENT}} | {{VALID_FALSE_POSITIVE_UNRESOLVED_OR_ABSENT}} | {{PER_SIDE_ZERO_OR_ONE_AND_REASON}} | {{ACTUAL_VIOLATION_OR_INVALIDITY_DUAL_SOURCE_LINKS}} | {{EQUIVALENT_DIFFERENT_OR_UNRESOLVED_AND_NON_ADDITIVE_TAGS}} |
+
 ## Shared cases
 
 **{{SHARED_KEYS}} cases.**
@@ -117,7 +128,10 @@ cause subheadings as needed; retain explicit zero-case sections when linked.
 - **Raw output to groups:** {{RECEIPT_OR_CASE_MULTIPLICITY_MAPPING_AND_SECONDARY_ROOT_ATTRIBUTION}}.
 - **All Swagger groups:** {{SHARED_PLUS_SWAGGER_ONLY}}.
 - **All TypeSpec groups:** {{SHARED_PLUS_TYPESPEC_ONLY}}.
-- **Valid subsets:** {{VERIFIED_MATCHED_VALID_UNMATCHED_AND_ADDITIONAL_VALID_OR_NOT_ESTABLISHED}}.
+- **Grouped validity:** {{INDEPENDENT_PER_SIDE_VALID_FALSE_POSITIVE_UNRESOLVED_COUNTS_AND_GROUPED_EXCLUSIONS}}.
+- **Valid subsets:** {{CONFIRMED_VALID_SUBTOTALS_AND_PRECISE_MISSING_EVIDENCE_FOR_ANY_INCOMPLETE_TOTAL}}.
+- **Difference:** {{COMPLETE_VALID_SWAGGER_MINUS_COMPLETE_VALID_TYPESPEC_OR_NA_IF_EITHER_TOTAL_UNKNOWN}}.
+- **Percentage provenance:** {{METRIC_FRACTION_SCOPE_VALIDITY_MATCHING_AND_PROPOSED_OR_APPROVED_POLICY_OR_PRECISE_REASON_NA}}.
 - **Other groups:** {{FALSE_POSITIVE_SHARED_INVALID_UNRESOLVED_AND_NONCOMPARABLE_TREATMENT}}.
 - **Primary dispositions:** {{MUTUALLY_EXCLUSIVE_TOTALS_FOR_ONE_SIDED_GROUPS}}.
 - **Overlapping tags:** {{NON_ADDITIVE_VERSION_AND_SCOPE_LIMITS}}.

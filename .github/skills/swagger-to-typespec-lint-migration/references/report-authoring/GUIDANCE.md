@@ -1,146 +1,97 @@
 # Proposed guide: evidence-backed migration reports
 
-## Purpose and status
+## Status and files
 
-Answer three questions concisely: does TypeSpec preserve valid Swagger findings,
-what meaningful differences remain, and what action or decision is needed?
+This is a reusable authoring proposal, not an approved universal coverage formula
+or matching algorithm. Follow the [report format](../report-format.md); it
+supports concise valid-grouped reporting without converting historical reports.
 
-This is an **authoring proposal for review**, not an approved reporting standard,
-coverage formula, matching algorithm, or change to implementation/enablement
-workflows. The existing [report-format contract](../report-format.md) still
-governs headings, tables, categories, and validation.
+Copy [migration.md](migration.md) and [cases.md](cases.md), adjust relative links,
+and link the [shared glossary](glossary.md). Replace all template tokens in filled
+documents. Keep detailed evidence intact when revising an existing report; the
+[resource-missing-list example](../../../../../migration-evidence/tasks/resource-missing-list-6356/migration.md)
+shows both substantiated subtotals and unresolved complete totals.
 
-## Files and use
+## Write the report in this order
 
-- Copy [migration.md](migration.md) and [cases.md](cases.md) for a new report.
-- Link the [shared glossary](glossary.md) rather than copying definitions into
-  every report. Adjust its relative link when copying templates.
-- Replace every template token in filled reports. Use **not established** or
-  **not assessed**, with a reason, when evidence is missing; never invent a value.
-- Render zero counts as plain `0`, remove zero-only cause subrows, and repeat
-  cause/member rows as needed. Point summary links at the relevant case sections;
-  retain all six canonical disposition categories.
-- Keep detailed case evidence and pinned links intact when revising an existing
-  report. The [resource-missing-list example](../../../../../migration-evidence/tasks/resource-missing-list-6356/migration.md)
-  illustrates an evidence-limited revision, not a completed recall measurement.
-- Reuse a collection's pinned population reference where one exists. If none is
-  available, disclose the report-specific selection once in Notes.
-- This kit alone does not authorize corpus execution, implementation changes,
-  issue creation, or enablement. Follow the task's actual scope and approvals.
+1. Establish the applicable requirement, original Swagger rules, TypeSpec rule,
+   pinned inputs, grouping key, version policy, and retained suppressions.
+2. Audit validity separately for each linter. Use a bounded source check where
+   needed; do not assume every shared key, authoring issue, platform limitation,
+   or intentional difference is a valid finding.
+3. Count distinct valid groups, excluding groups supported only by false-positive
+   or unresolved observations. A group containing several diagnostics counts
+   once if at least one actual violation is confirmed. Document this case-key
+   metric without calling it a count of individual defects.
+4. Establish matching separately. A common service/model key can contain different
+   violations; different model keys can refer to the same underlying violation.
+   Keep both pinned source witnesses and the actual operation/path/version.
+5. Reconcile grouped validity before calculating totals, difference, or percentage.
+   Audit raw multiplicities independently in supporting evidence, never subtract
+   raw false-positive diagnostics from grouped totals.
+6. Fill the three Coverage cells last. If complete validity or matching remains
+   unresolved, use `N/A` and explain the precise missing evidence in Notes.
+   Show known valid subtotals there or as explicitly partial comparison rows,
+   rather than inventing complete totals or suppressing useful established counts.
 
-## Authoring workflow
+An editorial task reuses recorded execution evidence; this kit does not authorize
+corpus runs, implementation changes, issue creation, or enablement.
 
-1. Map each original Swagger rule/code to the TypeSpec rule. Read source/tests
-   where needed to support behavior claims; do not manufacture new run results.
-2. Separate implementation PR/merge, package availability, specs enablement PR,
-   enabled ruleset, and readiness approval. Date status checks; distinguish them
-   from the historical run's state.
-3. Establish population, paired inputs, assessed/unassessed counts, run status,
-   versions, and suppression policy from existing receipts. For an editorial
-   revision, identify inherited results rather than claiming re-execution.
-4. Define grouping and matching before calculating coverage. Preserve each
-   original rule's evidence in many-to-one migrations.
-5. Adjudicate validity independently of cause. Record unknowns explicitly.
-6. Reconcile grouped keys and raw multiplicities separately, then write the
-   summary. Do not use a model-key intersection as a defect-level match count.
-7. Lead with valid grouped totals, a named metric, shared evidence, and functional
-   gaps. A total can be **not established** even when all observed groups have a
-   cause label. Link supported subsets without calling them complete totals.
-8. Validate the filled report and review the exact publication diff.
+## Presentation rules
 
-## Proposed matching and recall method
+- **Scope:** Map Swagger rule names/codes to the TypeSpec rule. The Implementation
+  field contains only an implementation PR link, never a coverage tracking issue.
+  Activation / enablement contains only the specs enablement PR link; leave its
+  value empty when none exists. Put material status/release qualifications in Notes.
+- **Coverage:** One three-column table, one data row: Swagger valid grouped
+  findings, TypeSpec valid grouped findings, Percentage. Nothing else: no prose,
+  execution counters, formulas, commits, population, or extra headline metrics.
+- **Why diagnostic counts differ:** Compare valid grouped populations only. Put
+  shared valid evidence and functional gaps first. Include a total valid grouped
+  findings row and a `grouped cases difference` row. Do not include raw counts,
+  raw difference, or unfiltered case totals.
+- **Difference:** Use the same complete valid totals as Coverage, with sign
+  convention Swagger minus TypeSpec stated in Notes. If either total is `N/A`,
+  the difference is `N/A`; subtracting two known subtotals does not establish a
+  difference between complete populations.
+- **One-sided cases:** Briefly separate validity from cause, link detailed cases
+  and tracking issues, and state actions. Cause categories are not valid totals.
+  Distinguish both linters' false positives from legitimate added coverage.
+- **Function-level coverage:** Retain source behavior and exceptions for every
+  original Swagger rule in many-to-one migrations; do not sum overlapping members.
+- **Notes:** Put population scope, candidate/spec revisions, selection boundaries,
+  suppression/version limits, metric definitions, percentage provenance or reason
+  for `N/A`, and evidence links here. Do not reconstruct an execution-completeness
+  paragraph or add execution-number clutter. Link the existing inventory/receipts.
 
-Use an approved collection policy if one exists. Otherwise the following is a
-**proposal**, not evidence that historical reports used it:
+Use pinned public source links and clickable opaque rule codes. Write external
+issues/PRs as `owner/repo#number`, using non-closing wording. Keep existing gaps
+visible; a development run proves neither package availability nor approval.
 
-- Choose a rule-appropriate violation identity, for example service + original
-  behavior + operation/path/property/model + relevant version or version policy.
-- Verify that both diagnostics refer to the same violation, with source witnesses
-  for the actual operation/path and compatible version/scope. A shared
-  `(service, model)` can contain different violations and is insufficient.
-- Normalize different grouping granularities before intersection arithmetic.
-  Keep the raw-to-group mapping and excluded/unassessable cases auditable.
+## Proposed percentage method
 
-Proposed **Swagger baseline recall**: `M / (M + S) × 100`.
+Use an approved collection policy if one exists. Otherwise a proposed baseline
+recall is `M / (M + S) × 100`: `M` is valid baseline violations equivalently
+detected by TypeSpec; `S` is valid unmatched baseline violations in the same
+comparable assessed scope. Show the metric name, fraction, scope, validity and
+matching basis in Notes. Additional TypeSpec findings do not inflate recall.
+`M + S = 0` is `N/A`, not `100%`.
 
-- `M` is valid Swagger violations with a verified equivalent TypeSpec finding.
-- `S` is valid Swagger violations without an equivalent TypeSpec finding in the
-  same successfully assessed, comparable scope.
-- Additional valid TypeSpec findings do not inflate recall. Never divide the
-  two linters' diagnostic totals and label that coverage.
-- Show numerator, denominator, unit, scope, and unresolved/unassessed counts.
-  If validity or matching is incomplete, withhold a final percentage; use a
-  provisional value only when a defensible bounded subset is explicit.
-- If `M + S = 0`, report `N/A`, not `100%`; behavior/control evidence still matters.
-- Known valid but unassessable findings stay visible outside a scoped denominator.
-  Do not silently exclude them or imply complete preservation.
+A separately named valid-key overlap percentage may be defensible with fully
+adjudicated keys, but is not operation/path/version-level recall. Neither a
+diagnostic-total ratio nor a coarse shared-key intersection proves recall.
+Withhold a percentage when its validity/matching basis is incomplete.
 
-Report **execution completeness** separately: successful eligible inputs /
-eligible inputs. It does not measure validity, finding recall, or behavior coverage.
+## Validation and publication
 
-## Validity, causes, and reconciliation
-
-- Validity is **valid**, **false positive**, or **unresolved**. One-sidedness and
-  cause categories do not determine validity.
-- Distinguish Swagger false positives, TypeSpec false positives, TypeSpec
-  rule/resolver issues, platform/policy gaps, spec-authoring issues, and
-  additional valid coverage or intentional differences. An intentional difference
-  is not automatically a valid violation.
-- Use the contract's six canonical disposition rows; record TypeSpec
-  false-positive validity within the relevant cause and evidence rows, not as a
-  second additive cause. Link tracking issues for nonzero issue categories.
-- Under the current contract, collection GETs authored as actions are
-  spec-authoring issues, not demonstrated resolver defects. If an editorial-only
-  task preserves older category labels, identify that historical classification
-  explicitly rather than silently changing evidence or registry membership.
-- Assign one primary disposition per one-sided group. Version mismatches and
-  overlapping issues are secondary tags, not additional cases or automatic
-  deductions from a valid subset.
-- Before validity filtering, normalized all-group totals reconcile as
-  Swagger = shared + Swagger-only; TypeSpec = shared + TypeSpec-only.
-  Reconcile valid subsets independently.
-- Reconcile raw diagnostics from receipt/case multiplicities, not grouped counts.
-  Attribute secondary-root duplicates once; do not subtract them again.
-- For many-to-one mappings, do not add overlapping member-rule groups into a
-  unique total without deduplication. Retain each member's behavior/exception
-  evidence even when its corpus hit count is zero.
-
-## Presentation within the existing contract
-
-Keep the six required H2 headings and the required table columns/rows. Lead the
-Coverage section with valid grouped findings and the named metric. Retain the
-required raw Coverage table under a clearly marked **Notes** subheading; mark
-the reconciliation table as observation-level Notes. Put versions, commits,
-selection mechanics, hashes, and reproduction details in the existing
-`Run settings and evidence` section or linked evidence. Do not add a competing
-top-level format, repeat a shared baseline/glossary, or retrofit new matching
-claims just to populate the template.
-
-Put shared observations and actionable functional gaps before supporting noise.
-Link opaque rule codes, detail anchors, and pinned source witnesses. Use
-`owner/repo#number` for external GitHub issues/PRs, with non-closing wording.
-If source-navigation links do not identify the assessed package build, say so.
-
-## Validation and publication checklist
-
-- [ ] Filled headline totals exclude false positives and unresolved validity, or
-      explicitly state that valid totals are not established.
-- [ ] Every metric names its unit/scope and distinguishes execution from recall.
-- [ ] Every claimed equivalent match has violation-level evidence; coarse keys
-      remain labeled as observations.
-- [ ] Raw, grouped, one-sided, valid, and per-member counts reconcile separately.
-- [ ] Failures, timeouts, unrun inputs, exclusions, version limits, and retained
-      suppressions remain visible.
-- [ ] Each discrepancy records validity, cause, evidence, and a next action or
-      an explicit reason none is required.
-- [ ] Known gaps and tracking links remain visible; no development run is
-      presented as released-package validation or enablement approval.
-- [ ] Existing low/zero-hit control results and behavior evidence are retained;
-      missing receipts/results are disclosed, not invented.
-- [ ] Run `node tools\report-verifier\verify-report.mjs <migration.md> <cases.md>`
-      from the repository root for each filled pair. Unfilled templates are not
-      numeric reports and are not passed directly to that verifier.
-- [ ] Check relative links/fragments, Markdown tables, arithmetic, unresolved
-      placeholders in filled documents, and `git diff --check`.
-- [ ] Review only the intended publication files; publish authorized material
-      without credentials, personal information, or inaccessible source artifacts.
+- Run the existing report verifier for each filled pair:
+  `node tools\report-verifier\verify-report.mjs <migration.md> <cases.md>`.
+- Check the three-metric-only Coverage table, link-only Scope fields, Notes
+  placement, valid-grouped reconciliation, sign, and percentage provenance.
+- Check independent validity, false-positive exclusions, overlapping version tags,
+  and many-to-one deduplication. Retain uncertainty without counting it as valid.
+- Validate relative links/fragments, Markdown tables, unresolved tokens in filled
+  documents, and `git diff --check`. Run targeted existing tests if the verifier
+  changes; do not weaken historical checks or add unrelated builds.
+- Review the intended publication diff. Publish authorized material only, without
+  credentials, personal information, or inaccessible source artifacts.

@@ -1,58 +1,46 @@
 # Shared migration-report glossary
 
-Link this once per report collection. A report's pinned population and actual
-counting policy remain authoritative for interpreting its evidence. These
-definitions do not retrospectively normalize older evidence or approve a metric.
+Link this once per report collection. Define the report's actual unit and
+population in Notes; these definitions do not retrospectively adjudicate evidence
+or approve a universal formula.
 
 | Term | Meaning |
 | --- | --- |
-| Implementation | Rule code/tests exist; record PR, merge target, build, and package availability separately. |
-| Enablement | A named repository/ruleset turns the rule on; an implementation merge or development run is not enablement approval. |
-| Population | Eligible inputs under a documented, pinned selection policy, including disclosed exclusions and unassessed boundaries. |
-| Project | An independently evaluated TypeSpec entrypoint, not necessarily a service or single file. |
-| Swagger root | A selected root OpenAPI document; references can cause secondary-root diagnostic occurrences. |
-| Raw diagnostic | One emitted occurrence before the declared normalization; state suppression policy and how secondary-root occurrences were attributed. |
-| Evidence group / case key | A documented grouping of observations. Historical service/model keys can contain several violations and do not by themselves establish validity or equivalence. |
-| Grouped finding | One underlying violation after rule-appropriate deduplication/normalization; do not silently relabel coarse evidence groups as such findings. |
-| Valid grouped finding | A confirmed violation of the applicable requirement; excludes false positives and unresolved validity. |
-| Shared group | Observed on both sides under the declared key; not necessarily an equivalent valid finding. |
-| Equivalent valid finding | Source witnesses show both linters detect the same valid violation under comparable behavior, path/target, scope, and version assumptions. |
-| One-sided finding | Observed on only one side; describes neither correctness nor cause. |
-| False positive | Does not represent the applicable violation; retain in evidence, exclude from valid totals. |
-| Additional valid TypeSpec finding | Confirmed extra violation; does not automatically establish a Swagger defect or increase baseline recall. |
-| Intentional difference | Documented deliberate behavior divergence; not automatically a valid violation. |
-| Execution completeness | Successfully assessed eligible inputs / eligible inputs; not finding recall or behavior coverage. |
-| Swagger baseline recall | Fraction of valid baseline violations equivalently detected in a declared comparable assessed scope. Proposed default: `M / (M + S) × 100`; `M` = verified equivalent valid matches, `S` = valid unmatched baseline violations. No approved universal formula is asserted here. |
-| Behavior coverage | Evidence for source-rule predicates, branches, exceptions, and delegated checks, including controls where available; not established solely by corpus recall. |
-| Many-to-one migration | Several Swagger rules map to one TypeSpec rule; retain evidence for every member and deduplicate overlapping findings before unique totals. |
-| Not established | Existing evidence cannot substantiate the claimed total, validity, equivalence, or conclusion. |
-| Not assessed | The named measurement or assessment was not performed/proven by the available evidence. |
+| Implementation | The rule's implementation PR. Merge target, package availability, and status belong in Notes if material. |
+| Activation / enablement | The specs enablement PR. The Scope field contains only its link, or is empty when no PR exists; a development run is not approval. |
+| Population | Inputs under a documented pinned selection/version policy, with material exclusions and unassessed boundaries in Notes or linked evidence. |
+| Raw diagnostic | One emitted occurrence before the declared normalization; preserve suppression and secondary-root attribution policy in evidence, not headline counts. |
+| Group / case key | A declared grouping unit, such as service/model. One key can contain several diagnostics or violations. |
+| Valid grouped finding | A distinct declared key with at least one evidence-backed violation of the applicable requirement. Exclude keys supported only by false positives or unresolved validity. A case-key count is not automatically an individual-defect count. |
+| Known valid subtotal | Confirmed valid groups within incompletely adjudicated evidence. A useful lower bound, not a complete total or a basis for a complete-population difference. |
+| Shared group | Observed on both sides under the key; does not itself establish either side's validity or equivalent violations. |
+| Equivalent valid finding | Source witnesses prove the same valid violation under comparable behavior, path/target, scope, and version assumptions. Different model keys can still refer to one underlying violation. |
+| One-sided finding | Observed on one side under the grouping key; observation does not determine correctness or cause. |
+| False positive | Does not represent the applicable violation. Retain evidence; exclude it from valid totals, difference, and percentage. |
+| Additional valid TypeSpec finding | A confirmed extra violation, potentially at an intentionally stronger scope/path; does not automatically prove a Swagger defect. |
+| Intentional difference | Deliberate behavior divergence; count it as valid only when the reported violation is established under the declared requirement. |
+| grouped cases difference | Complete valid Swagger groups minus complete valid TypeSpec groups, using Coverage's populations. Positive means more Swagger findings. If either total is unknown, the difference is `N/A`. |
+| Percentage | A named metric with a documented fraction, scope, validity and matching basis in Notes. It is not the ratio of the two linters' totals. |
+| Swagger baseline recall | Fraction of valid baseline violations equivalently detected in comparable assessed scope. Proposed default: `M / (M + S) × 100`; `M` = valid equivalent matches, `S` = valid unmatched baseline violations. Not an approved universal standard. |
+| Valid-key overlap | A separately named key-level measurement, requiring adjudicated key validity; not operation/path/version-level recall. |
+| Behavior coverage | Evidence for source-rule predicates, branches, exceptions, and delegated checks, including controls where available. |
+| Many-to-one migration | Several Swagger rules map to one TypeSpec rule; retain member evidence and deduplicate overlaps before unique totals. |
+| N/A | The requested measurement is not established/applicable. Notes must state the precise reason and useful known valid subtotals, not silently replace unknowns with zero. |
 
-## Cause categories and validity
+## Validity is separate from cause
 
-Use the [existing report contract](../report-format.md) for canonical table labels.
-One primary cause per one-sided group keeps totals additive. Record validity
-separately as **valid**, **false positive**, or **unresolved**; version/scope
-limitations can be overlapping tags.
+Swagger false positives, TypeSpec rule/resolver issues, platform/policy gaps,
+spec-authoring issues, and additional coverage describe different causes or
+outcomes. For each case, record **valid**, **false positive**, or **unresolved**
+independently for each linter. A cause category is not an automatic validity filter.
 
-| Cause / disposition | Evidence needed and interpretation |
-| --- | --- |
-| Swagger false positive | The Swagger observation is invalid under the applicable requirement; explain why. |
-| TypeSpec rule / resolver issue | Attribute a missed valid finding or false positive to rule/resolver behavior, with tracking evidence. |
-| TypeSpec platform / policy gap | Identify the precise platform restriction or unsettled policy; cause alone does not establish finding validity. |
-| TypeSpec spec authoring | Incorrect registration, operation binding, or similar authoring affects analysis; distinguish a real missing API from a misrepresented existing API. |
-| Valid finding or intentional difference | State which applies; do not count every intentional difference as a confirmed valid finding. |
-| Needs investigation | Validity, cause, or comparability is unresolved. A historical zero in this category does not prove all shared groups are valid equivalent matches. |
+An existing HTTP collection GET can invalidate a missing-GET finding despite an
+authoring/registration issue. Conversely, a diagnostic bound to the wrong model
+can still identify a real child resource missing LIST. Inspect the actual path
+and requirement. A shared key or an absence in the selected Swagger version is
+not enough to decide validity.
 
-TypeSpec false positives are a **validity outcome**, recorded within the relevant
-cause category, not a second additive disposition. Missing counterparts or
-different versions can prevent comparison without proving either linter wrong.
-
-## Policy and percentage limits
-
-Follow an approved collection policy when available and link it in Notes.
-Otherwise explicitly label any formula/matching policy as proposed. Withhold a
-final recall percentage when equivalence or validity is incomplete; `M + S = 0`
-is `N/A`, not `100%`. Disclose valid but unassessable cases outside any scoped
-denominator. Additional findings, execution success, source-behavior coverage,
-package availability, and approval remain separate claims.
+Use one primary cause per group; keep version/scope overlaps as non-additive
+tags. Reconcile raw occurrences separately from grouped validity. Withhold an
+unsupported percentage, including when a denominator is zero. Keep package
+availability, enablement, and approval distinct from development evidence.
