@@ -7,7 +7,7 @@
 - **Swagger rules:** [`NestedResourcesMustHaveListOperation / R4015`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/legacyRules/NestedResourcesMustHaveListOperation.ts), [`TopLevelResourcesListByResourceGroup / R4016`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/legacyRules/TopLevelResourcesListByResourceGroup.ts), [`TopLevelResourcesListBySubscription / R4017`](https://github.com/Azure/azure-openapi-validator/blob/55717c46eebaa1e25b403510c9f131f3aaa395e9/packages/rulesets/src/native/legacyRules/TopLevelResourcesListBySubscription.ts).
 - **TypeSpec rule:** [`resource-missing-list`](https://github.com/Azure/typespec-azure/blob/d0ec0f0542435993d0d303fd37cd3c6b22dc59e9/packages/typespec-azure-resource-manager/src/rules/resource-missing-list.ts).
 - **Implementation PR:** [Azure/typespec-azure#6258](https://github.com/Azure/typespec-azure/pull/6258)
-- **Activation / enablement:** [Azure/azure-rest-api-specs#49041](https://github.com/Azure/azure-rest-api-specs/pull/49041)
+- **Enablement PR:** [Azure/azure-rest-api-specs#49041](https://github.com/Azure/azure-rest-api-specs/pull/49041)
 
 ## Coverage
 
