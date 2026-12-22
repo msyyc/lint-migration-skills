@@ -54,9 +54,9 @@ corpus runs, implementation changes, issue creation, or enablement.
 - **Scope:** Start with an italic sentence: "If any terminology in this report is
   unfamiliar, refer to the shared glossary for definitions." Link "shared glossary"
   to the [Terminology section](#terminology) below; do not repeat it in Notes.
-  Map Swagger rule names/codes to the TypeSpec rule. The Implementation
+  Map Swagger rule names/codes to the TypeSpec rule. The Implementation PR
   field contains only an implementation PR link, never a coverage tracking issue.
-  Activation / enablement contains only the specs enablement PR link; leave its
+  Enablement PR contains only the specs enablement PR link; leave its
   value empty when none exists. Put material status/release qualifications in Notes.
 - **Coverage:** One five-column table, one data row: Swagger valid grouped
   findings, TypeSpec valid grouped findings, Percentage, TypeSpec impacted
@@ -72,8 +72,10 @@ corpus runs, implementation changes, issue creation, or enablement.
   Equivalent cases; Swagger False positives; TypeSpec False Positives; Functional
   issues; TypeSpec Improvements; Grouped cases (all observations); Raw diagnostics.
   Use grouped-case units for the first six rows and emitted occurrences only for
-  Raw diagnostics. Equivalent cases require verified equivalent valid findings,
-  not merely shared keys. Label partial false-positive/improvement counts as
+  Raw diagnostics. For Swagger-specific rows, put `-` in the TypeSpec column;
+  for TypeSpec-specific rows, put `-` in the Swagger column. Keep `0` only for
+  measured zeroes, not inapplicable cells. Equivalent cases require verified
+  equivalent valid findings, not merely shared keys. Label partial false-positive/improvement counts as
   known subtotals and functional cause counts as observations, not validity
   decisions or counts of independent defects. Explain overlaps: these rows need
   not form an additive partition. Retain shared-key and one-sided reconciliation
@@ -125,7 +127,8 @@ Withhold a percentage when its validity/matching basis is incomplete.
 - Check the five-metric Coverage table, impacted-project/spec-file count bases,
   exact seven-row comparison order, italic Scope glossary sentence, link-only
   PR fields, Notes placement, valid-grouped reconciliation, sign, and percentage
-  provenance. Verify partial counts and overlapping categories are labeled.
+  provenance. Verify partial counts and overlapping categories are labeled,
+  and inapplicable comparison cells use `-` rather than `0`.
 - Check independent validity, false-positive exclusions, overlapping version tags,
   and many-to-one deduplication. Retain uncertainty without counting it as valid.
 - Compare both analytical sections against the pinned source: preserve substantive
@@ -145,8 +148,8 @@ do not retrospectively adjudicate evidence or approve a universal formula.
 
 | Term | Meaning |
 | --- | --- |
-| Implementation | The rule's implementation PR. Merge target, package availability, and status belong in Notes if material. |
-| Activation / enablement | The specs enablement PR. The Scope field contains only its link, or is empty when no PR exists; a development run is not approval. |
+| Implementation PR | The rule's implementation PR. Merge target, package availability, and status belong in Notes if material. |
+| Enablement PR | The specs enablement PR. The Scope field contains only its link, or is empty when no PR exists; a development run is not approval. |
 | Population | Inputs under a documented pinned selection/version policy, with material exclusions and unassessed boundaries in Notes or linked evidence. |
 | TypeSpec impacted projects | Distinct TypeSpec projects associated with observed diagnostics under a stated project/entrypoint mapping, including false positives. Distinguish source-owning projects from all compiling projects that emit diagnostics; neither equals the total assessed population. |
 | TypeSpec spec files | Unique TypeSpec input files in the assessed population. State the count basis; diagnostic-source files are a separate subset, not raw diagnostic occurrences. |
@@ -167,7 +170,9 @@ do not retrospectively adjudicate evidence or approve a universal formula.
 | Valid-key overlap | A separately named key-level measurement, requiring adjudicated key validity; not operation/path/version-level recall. |
 | Behavior coverage | Evidence for source-rule predicates, branches, exceptions, and delegated checks, including controls where available. |
 | Many-to-one migration | Several Swagger rules map to one TypeSpec rule; retain member evidence and deduplicate overlaps before unique totals. |
-| N/A | The requested measurement is not established/applicable. Notes must state the precise reason and useful known valid subtotals, not silently replace unknowns with zero. |
+| - | The comparison cell does not apply to that linter. This is not a measured zero. |
+| 0 | A measured zero for an applicable count. |
+| N/A | The requested measurement is not established. Notes must state the precise reason and useful known valid subtotals, not silently replace unknowns with zero. |
 
 ### Validity is separate from cause
 
