@@ -39,10 +39,12 @@ it for every useful explanation.
 5. Reconcile grouped validity before calculating totals, difference, or percentage.
    Audit raw multiplicities independently in supporting evidence, never subtract
    raw false-positive diagnostics from grouped totals.
-6. Fill the three Coverage cells last. If complete validity or matching remains
+6. Fill the Coverage cells last. If complete validity or matching remains
    unresolved, use `N/A` and explain the precise missing evidence in Notes.
    Show known valid subtotals there or as explicitly partial comparison rows,
    rather than inventing complete totals or suppressing useful established counts.
+   Count impacted TypeSpec projects separately from assessed projects, and state
+   whether the spec-file count covers all assessed inputs or diagnostic sources.
 
 An editorial task reuses recorded execution evidence; this kit does not authorize
 corpus runs, implementation changes, issue creation, or enablement.
@@ -56,17 +58,28 @@ corpus runs, implementation changes, issue creation, or enablement.
   field contains only an implementation PR link, never a coverage tracking issue.
   Activation / enablement contains only the specs enablement PR link; leave its
   value empty when none exists. Put material status/release qualifications in Notes.
-- **Coverage:** One three-column table, one data row: Swagger valid grouped
-  findings, TypeSpec valid grouped findings, Percentage. Nothing else: no prose,
-  execution counters, formulas, commits, population, or extra headline metrics.
+- **Coverage:** One five-column table, one data row: Swagger valid grouped
+  findings, TypeSpec valid grouped findings, Percentage, TypeSpec impacted
+  projects, TypeSpec spec files. Count distinct projects with observed diagnostics,
+  not every assessed project; identify the project/entrypoint mapping in Notes.
+  Use the unique assessed TypeSpec input-file count for spec files and state its
+  basis in Notes; report diagnostic-source file counts separately if useful.
+  Use `N/A` when the required evidence is unavailable, never substitute service
+  counts for projects or diagnostic counts for files. Keep execution counters,
+  formulas, commits, and detailed population information in Notes.
 - **Why diagnostic counts differ:** Preserve a detailed comparison table with
-  substantive explanations and evidence links. Convert occurrence comparisons
-  to one consistent grouped-case unit. Useful all-key observations may remain
-  with explicit `(observed)` / `(all observations)` labels and independent
-  reconciliation; they are not valid headline totals. Retain the shared-key
-  matching caveat. Include separate total valid grouped findings and
-  `grouped cases difference` rows; keep precise validity/matching qualifications
-  in Notes. Raw counts/difference belong only in Notes or linked evidence.
+  substantive explanations and evidence links. Use exactly this row order:
+  Equivalent cases; Swagger False positives; TypeSpec False Positives; Functional
+  issues; TypeSpec Improvements; Grouped cases (all observations); Raw diagnostics.
+  Use grouped-case units for the first six rows and emitted occurrences only for
+  Raw diagnostics. Equivalent cases require verified equivalent valid findings,
+  not merely shared keys. Label partial false-positive/improvement counts as
+  known subtotals and functional cause counts as observations, not validity
+  decisions or counts of independent defects. Explain overlaps: these rows need
+  not form an additive partition. Retain shared-key and one-sided reconciliation
+  in the explanations, with the matching caveat below the table. Put complete
+  valid totals, `grouped cases difference`, raw difference, and precise
+  validity/matching qualifications in Notes, not extra comparison rows.
 - **Difference:** Use the same complete valid totals as Coverage, with sign
   convention Swagger minus TypeSpec stated in Notes. If either total is `N/A`,
   the difference is `N/A`; subtracting two known subtotals does not establish a
@@ -81,10 +94,13 @@ corpus runs, implementation changes, issue creation, or enablement.
   mechanism rows, not useful primary categories.
 - **Function-level coverage:** Retain source behavior and exceptions for every
   original Swagger rule in many-to-one migrations; do not sum overlapping members.
-- **Notes:** Put population scope, candidate/spec revisions, selection boundaries,
-  suppression/version limits, metric definitions, percentage provenance or reason
-  for `N/A`, and evidence links here. Do not reconstruct an execution-completeness
-  paragraph or add execution-number clutter. Link the existing inventory/receipts.
+- **Notes:** Put population scope, impacted-project and spec-file count bases,
+  candidate/spec revisions, selection boundaries, suppression/version limits,
+  metric definitions, percentage provenance or reason for `N/A`, and evidence
+  links here. Distinguish affected source-owning projects from a measured count
+  of all compiling projects that emit diagnostics when imports can overlap.
+  Do not reconstruct an execution-completeness paragraph or add execution-number
+  clutter. Link the existing inventory/receipts.
 
 Use pinned public source links and clickable opaque rule codes. Write external
 issues/PRs as `owner/repo#number`, using non-closing wording. Keep existing gaps
@@ -106,9 +122,10 @@ Withhold a percentage when its validity/matching basis is incomplete.
 
 ## Validation and publication
 
-- Check the three-metric-only Coverage table, italic Scope glossary sentence,
-  link-only PR fields, Notes placement, valid-grouped reconciliation, sign,
-  and percentage provenance.
+- Check the five-metric Coverage table, impacted-project/spec-file count bases,
+  exact seven-row comparison order, italic Scope glossary sentence, link-only
+  PR fields, Notes placement, valid-grouped reconciliation, sign, and percentage
+  provenance. Verify partial counts and overlapping categories are labeled.
 - Check independent validity, false-positive exclusions, overlapping version tags,
   and many-to-one deduplication. Retain uncertainty without counting it as valid.
 - Compare both analytical sections against the pinned source: preserve substantive
@@ -131,6 +148,8 @@ do not retrospectively adjudicate evidence or approve a universal formula.
 | Implementation | The rule's implementation PR. Merge target, package availability, and status belong in Notes if material. |
 | Activation / enablement | The specs enablement PR. The Scope field contains only its link, or is empty when no PR exists; a development run is not approval. |
 | Population | Inputs under a documented pinned selection/version policy, with material exclusions and unassessed boundaries in Notes or linked evidence. |
+| TypeSpec impacted projects | Distinct TypeSpec projects associated with observed diagnostics under a stated project/entrypoint mapping, including false positives. Distinguish source-owning projects from all compiling projects that emit diagnostics; neither equals the total assessed population. |
+| TypeSpec spec files | Unique TypeSpec input files in the assessed population. State the count basis; diagnostic-source files are a separate subset, not raw diagnostic occurrences. |
 | Raw diagnostic | One emitted occurrence before the declared normalization; preserve suppression and secondary-root attribution policy in evidence, not headline counts. |
 | Group / case key | A declared grouping unit, such as service/model. One key can contain several diagnostics or violations. |
 | Observed grouped cases | All distinct emitted case keys before validity filtering. These can support detailed comparison/disposition tables when clearly labeled, but are not confirmed valid totals or a coverage denominator. |
